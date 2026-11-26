@@ -15,7 +15,8 @@ from app.routers import (
     disconnections,
     agents,
     agendamentos,
-    whatsapp
+    whatsapp,
+    admin_db
 )
 
 scheduler = AsyncIOScheduler()
@@ -85,6 +86,7 @@ app.include_router(disconnections.router)
 app.include_router(agents.router)
 app.include_router(agendamentos.router)
 app.include_router(whatsapp.router)
+app.include_router(admin_db.router)
 
 @app.post("/api/etl/run")
 async def trigger_etl():
