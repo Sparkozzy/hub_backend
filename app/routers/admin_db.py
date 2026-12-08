@@ -29,13 +29,16 @@ ALLOWED_TABLES: List[str] = [
 async def verify_super_admin(
     x_user_email: Optional[str] = Header(None, alias="X-User-Email"),
     x_internal_secret: Optional[str] = Header(None, alias="X-Internal-Secret"),
+    x_is_super_admin: Optional[str] = Header(None, alias="X-Is-Super-Admin"),
 ) -> str:
     """Valida que a requisição veio autenticada como Super Admin."""
     if not x_internal_secret or x_internal_secret != INTERNAL_API_SECRET:
         raise HTTPException(status_code=403, detail="Acesso negado: segredo interno inválido.")
-    if not x_user_email or x_user_email.strip().lower() not in SUPER_ADMIN_EMAILS:
+    email = (x_user_email or "").strip().lower()
+    is_admin_header = (x_is_super_admin or "").strip().lower() == "true"
+    if not is_admin_header and (not email or email not in SUPER_ADMIN_EMAILS):
         raise HTTPException(status_code=403, detail="Acesso restrito a Super Admin.")
-    return x_user_email.strip().lower()
+    return email or "admin"
 
 
 @router.get("/clients")
