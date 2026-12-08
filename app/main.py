@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -56,6 +57,7 @@ async def lifespan(app: FastAPI):
     )
     scheduler.start()
     print(f"[Lifespan] Servidor FastAPI iniciado na porta {PORT}. Agendador diário ativo (3:00 AM BRT).")
+    asyncio.create_task(run_daily_multi_tenant_etl())
     
     yield
     scheduler.shutdown()
@@ -91,7 +93,6 @@ app.include_router(admin_db.router)
 @app.post("/api/etl/run")
 async def trigger_etl():
     """Dispara a execução imediata da pipeline de ETL para todos os clientes."""
-    import asyncio
     asyncio.create_task(run_daily_multi_tenant_etl())
     return {"status": "started", "message": "Pipeline de ETL multi-tenant iniciada em background."}
 
