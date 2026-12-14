@@ -32,10 +32,12 @@ async def run_daily_multi_tenant_etl():
         
     try:
         master = get_master_supabase_client()
-        res = master.table("client_configurations").select("client_id").execute()
+        res = master.table("client_configurations").select("client_id, monitoring_mode").execute()
         if res.data:
             for row in res.data:
                 cid = str(row["client_id"])
+                if row.get("monitoring_mode") == "disabled":
+                    continue
                 if cid != "2":
                     try:
                         await run_etl_pipeline(cid)

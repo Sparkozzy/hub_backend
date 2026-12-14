@@ -483,9 +483,14 @@ async def run_etl_pipeline(client_id: str = "2") -> Dict[str, Any]:
             client_id=client_id
         )
 
-        if is_incremental and len(raw_calls) == 0:
+        if len(raw_calls) == 0:
+            if not is_incremental:
+                init_db_for_client(client_id)
+                status_msg = "SUCCESS (Cliente sem chamadas registradas)"
+            else:
+                status_msg = "SUCCESS (Sem novas chamadas)"
             summary = {
-                "status": "SUCCESS (Sem novas chamadas)",
+                "status": status_msg,
                 "agendamentos_loaded": len(raw_agendamentos),
                 "wa_leads_loaded": len(raw_wa_leads),
                 "wa_chats_loaded": len(raw_wa_chats),
