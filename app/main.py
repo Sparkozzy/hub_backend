@@ -100,6 +100,7 @@ async def trigger_etl():
 
 @app.get("/")
 @app.get("/health")
+@app.get("/health/live")
 @app.get("/api/health")
 async def root():
     return {
@@ -107,6 +108,10 @@ async def root():
         "service": "MindFlow Call Analytics API (Multi-Tenant)",
         "version": "2.1.0"
     }
+
+@app.get("/health/ready")
+async def health_ready():
+    return {"status": "ready", "service": "hub_backend"}
 
 if __name__ == "__main__":
     import uvicorn

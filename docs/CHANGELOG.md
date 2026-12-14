@@ -7,3 +7,10 @@
   - `tests/test_etl_empty_calls.py`: Adicionado teste unit√°rio validando ETL com `0` chamadas em Full Sync e Incremental.
 - **Motivo:** Evitar falsos `FAILED` no ETL di√°rio para clientes que operam apenas com WhatsApp (ex.: `8 - Kravi Gestores`) e respeitar sandboxes desativados (`monitoring_mode = 'disabled'`).
 - **Usu√°rio:** Ryan Ferrari (via Antigravity).
+
+## [2026-12-14] - PadronizaÁ„o de Health Checks (/health/live, /health/ready) e Heartbeat ARQ
+- **O que mudou:**
+  - Adicionados endpoints padronizados `GET /health/live` e `GET /health/ready` na API FastAPI.
+  - Nos serviÁos com Worker ARQ, adicionado `cron_job` a cada 30s gravando `worker:heartbeat:<service>` no Redis (TTL 90s).
+- **Motivo:** Permitir monitoramento profundo de APIs, Redis e Workers ARQ pelo `mindflow_sentinel`.
+- **Usu·rio:** Ryan Ferrari (via Antigravity).
